@@ -1,0 +1,461 @@
+@import "tailwindcss";
+
+:root {
+  --bg-parchment: #faf6ec;
+  --ink-mustard: #1c1912;
+  --gold-primary: #d49b1a;
+  --terracotta: #b85d19;
+  --leaf-olive: #3a4f2b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg-parchment);
+    color: var(--ink-mustard);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Native <dialog> modal scroll containment and backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(28, 25, 18, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+/* Cart drawer dialog (right slide-over) */
+.cart-drawer-dialog[open] {
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  inline-size: min(100vw, 440px);
+  max-inline-size: 100vw;
+  block-size: 100dvb;
+  max-block-size: 100dvb;
+  box-shadow: -16px 0 40px rgba(28, 25, 18, 0.25);
+}
+
+/* Mobile navigation drawer dialog (left slide-over) */
+.mobile-nav-dialog[open] {
+  margin: 0;
+  margin-inline-end: auto;
+  padding: 0;
+  border: 0;
+  inline-size: min(88vw, 340px);
+  max-inline-size: 100vw;
+  block-size: 100dvb;
+  max-block-size: 100dvb;
+  box-shadow: 16px 0 40px rgba(28, 25, 18, 0.25);
+}
+
+/* Quick-view & recipe modal dialog */
+.quick-view-dialog[open] {
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(140, 59, 20, 0.22);
+  border-radius: 1.5rem;
+  inline-size: min(92vw, 760px);
+  max-inline-size: 92vw;
+  max-block-size: 88dvb;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(28, 25, 18, 0.3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cart-drawer-dialog,
+  .mobile-nav-dialog,
+  .quick-view-dialog {
+    transition:
+      opacity 0.22s ease-out,
+      transform 0.22s ease-out,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
+  }
+
+  .quick-view-dialog[open] {
+    opacity: 1;
+    transform: translateY(0);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+/* Product Subgrid alignment */
+.product-subgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+}
+
+.product-subgrid-card {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: subgrid;
+  gap: 0;
+}
+
+/* Responsive Pricing Table */
+.pricing-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(124, 63, 14, 0.16);
+  background-color: #fffdf7;
+}
+
+.pricing-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  --label-2: "1 Litre (910g) / 100g";
+  --label-3: "1 KG";
+  --label-4: "15 KG Tin";
+  --label-5: "Order";
+}
+
+.pricing-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: #1c1912;
+  color: #faf6ec;
+}
+
+.pricing-table thead th {
+  padding: 0.95rem 1.1rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.pricing-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.pricing-table tbody tr:hover {
+  background-color: rgba(244, 197, 49, 0.09);
+}
+
+.pricing-table tbody th,
+.pricing-table tbody td {
+  padding: 1rem 1.1rem;
+  border-block-end: 1px solid rgba(124, 63, 14, 0.12);
+  vertical-align: middle;
+}
+
+.pricing-table tbody tr:last-child th,
+.pricing-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.pricing-table tbody th.pricing-row-header {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: #fffdf7;
+  text-align: left;
+  font-weight: inherit;
+}
+
+.pricing-table tbody tr:hover th.pricing-row-header {
+  background-color: #fcf6e5;
+}
+
+.pricing-action-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+@container (width < 680px) {
+  .pricing-table-wrapper {
+    border: 0;
+    background-color: transparent;
+    overflow: visible;
+  }
+
+  .pricing-table,
+  .pricing-table thead,
+  .pricing-table tbody,
+  .pricing-table tr,
+  .pricing-table th,
+  .pricing-table td {
+    display: block;
+  }
+
+  .pricing-table thead {
+    display: none;
+  }
+
+  .pricing-table tbody tr {
+    margin-block-end: 1rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(124, 63, 14, 0.18);
+    background-color: #fffdf7;
+    overflow: clip;
+  }
+
+  .pricing-table tbody th.pricing-row-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background-color: #f4ecd8;
+    border-block-end: 1px solid rgba(124, 63, 14, 0.14);
+  }
+
+  .pricing-table tbody td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    min-inline-size: 0;
+    padding: 0.75rem 1rem;
+    text-align: right;
+  }
+
+  .pricing-action-cell {
+    white-space: normal;
+  }
+
+  .pricing-table tbody td:nth-child(2)::before {
+    content: var(--label-2);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6b5d4a;
+    text-align: left;
+  }
+
+  .pricing-table tbody td:nth-child(3)::before {
+    content: var(--label-3);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6b5d4a;
+    text-align: left;
+  }
+
+  .pricing-table tbody td:nth-child(4)::before {
+    content: var(--label-4);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6b5d4a;
+    text-align: left;
+  }
+
+  .pricing-table tbody td:nth-child(5)::before {
+    content: var(--label-5);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6b5d4a;
+    text-align: left;
+  }
+}
+
+/* Accessible <details> FAQ accordion */
+.faq-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  min-block-size: 44px;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary::before {
+  content: "";
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  flex-shrink: 0;
+  background-color: #b85d19;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  rotate: -90deg;
+}
+
+.faq-details[open] > .faq-summary::before {
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-summary::before {
+    transition: rotate 0.2s ease;
+  }
+
+  .faq-details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.faq-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-details:not([open])::details-content {
+  block-size: 0;
+}
+
+/* Accessible Form Controls & Post-Interaction Validation */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+}
+
+.field-label {
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: #1c1912;
+}
+
+.field-hint {
+  display: block;
+  font-size: 0.8125rem;
+  color: #5d5342;
+  margin-block-end: 0.2rem;
+}
+
+.field-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-block-size: 48px;
+  padding: 0.7rem 0.95rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid rgba(124, 63, 14, 0.28);
+  background-color: #ffffff;
+  color: #1c1912;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.field-input:focus-visible {
+  outline: 3px solid #b85d19;
+  outline-offset: 2px;
+}
+
+.error-msg {
+  display: none;
+  color: #b42318;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-block-start: 0.25rem;
+}
+
+.error-msg [role="img"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  border-radius: 999px;
+  background-color: #b42318;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-inline-end: 0.25rem;
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b42318;
+  background-color: #fef3f2;
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) + .error-msg {
+  display: block;
+}
+
+.field-input:user-valid {
+  border-color: #3a4f2b;
+}
+
+/* Screen-reader live region utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle reduced-motion-safe hero entrance */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fade-in {
+    animation: heroFadeSlide 0.55s ease-out both;
+  }
+
+  @keyframes heroFadeSlide {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

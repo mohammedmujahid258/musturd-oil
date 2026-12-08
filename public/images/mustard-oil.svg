@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="g-mustard-oil.svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5C438"/>
+      <stop offset="100%" stop-color="#9E4810"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="24" fill="#F5EDD9"/>
+  <circle cx="120" cy="116" r="78" fill="#F5C438" fill-opacity="0.22"/>
+  <ellipse cx="120" cy="208" rx="44" ry="8" fill="#1C1912" fill-opacity="0.14"/>
+  <rect x="105" y="26" width="30" height="18" rx="4" fill="#7D4C22"/>
+  <rect x="102" y="42" width="36" height="10" rx="2" fill="#B85D19"/>
+  <path d="M106 50H134V70C134 80 158 88 158 110V196C158 204 151 209 143 209H97C89 209 82 204 82 196V110C82 88 106 80 106 70V50Z" fill="url(#g-mustard-oil.svg)" stroke="#5A3818" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="90" y="108" width="7" height="86" rx="3.5" fill="#FFFFFF" fill-opacity="0.38"/>
+  <rect x="89" y="116" width="62" height="70" rx="4" fill="#FCF8EE" stroke="#D8C8A8" stroke-width="1.2"/>
+  <rect x="93" y="120" width="54" height="62" rx="2" fill="none" stroke="#B85D19" stroke-opacity="0.4" stroke-width="1"/>
+  <circle cx="120" cy="133" r="5.5" fill="#F5C438" stroke="#B85D19" stroke-width="1.2"/>
+  <text x="120" y="151" text-anchor="middle" fill="#1C1912" font-size="9.5" font-weight="700" font-family="Georgia, serif">SARSON</text>
+  <text x="120" y="165" text-anchor="middle" fill="#B85D19" font-size="9" font-weight="700" font-family="sans-serif">सरसों</text>
+  <rect x="101" y="171" width="38" height="7" rx="3.5" fill="#B85D19"/>
+</svg>
